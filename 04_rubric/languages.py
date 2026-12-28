@@ -30,6 +30,19 @@ with sync_playwright() as pw:
         if p.locator('html').get_attribute('lang')=='en':
             text=p.inner_text('body')+p.evaluate("""()=>Array.from(document.querySelectorAll('[aria-label]'),e=>e.getAttribute('aria-label')).join(' ')""")
             assert not re.search('[一-鿿]',text.replace('简体中文','')),text[-700:]
+    def geometry():
+        rows=p.locator('.track').evaluate_all("""els=>els.map(e=>{
+          const r=e.getBoundingClientRect()
+          return [r.left,r.width,r.left+parseFloat(getComputedStyle(e,'::after').left),
+                  e.firstChild.getBoundingClientRect().right,e.nextElementSibling.innerText]
+        })""")
+        assert len(rows)==12
+        for j in range(3):
+            values=[a[j] for a in rows]
+            assert min(values)>0 and max(values)-min(values)<0.01,rows
+        pair=[r for r in rows if r[-1]=='101.5%']
+        assert len(pair)==2 and abs(pair[0][3]-pair[1][3])<0.1,pair
+        return [round(r[3],3) for r in pair],round(pair[0][2],3)
     for lang in ['en','zh-CN']:
         switch(lang)
         p.reload()
@@ -38,12 +51,31 @@ with sync_playwright() as pw:
             p.click('#reset')
             resize(w,h)
             check()
+            ends,marker=geometry()
+            switch('en' if lang=='zh-CN' else 'zh-CN')
+            geometry()
+            switch(lang)
+            assert geometry()==(ends,marker)
+            if w in [1440,1280,768,390,320]:
+                print(lang,w,'ends',ends,'target',marker,'axis spread 0')
+            p.click('[data-metric="0"]')
+            check()
+            if lang=='en':assert 'Actual (CNY 10,000)' in p.inner_text('#trend')
+            p.click('#reset')
             if lang=='en' and w in [1440,1280,768,390]:
-                p.screenshot(path=root/f'evidence/{w}en.png',full_page=True)
+                p.screenshot(animations='disabled',path=root/f'evidence/{w}en.png',full_page=True)
             p.click('[data-metric="2"]')
+            p.locator('select').first.select_option('2026Q2')
+            check()
+            missing=p.locator('#drivers .missing')
+            assert missing.count()==1 and missing.evaluate('e=>e.scrollWidth<=e.clientWidth && e.scrollHeight<=e.clientHeight')
+            if lang=='en':
+                assert missing.inner_text()=='Monthly gross profit for new customers is missing'
+                if w==320:p.locator('#drivers').screenshot(animations='disabled',path=root/'evidence/320enMissing.png')
+            p.locator('select').first.select_option('2026Q4')
             p.tap('[data-point="1"]')
             check()
-            assert ('gross profit' if lang=='en' else '新客月毛利') in p.inner_text('#inspect')
+            assert ('Monthly gross profit for new customers is missing' if lang=='en' else '新客月毛利') in p.inner_text('#inspect')
             if w in [1440,1280,768,390]:
                 p.tap('[data-bar="0"]')
                 assert ('Enterprise' if lang=='en' else '旗舰版') in p.inner_text('#inspect')
@@ -52,7 +84,7 @@ with sync_playwright() as pw:
                 p.tap('[data-point="2"]')
                 p.tap('[data-detail]')
                 check()
-                if lang=='en' and w==390:p.screenshot(path=root/'evidence/390enDrawer.png')
+                if lang=='en' and w==390:p.screenshot(animations='disabled',path=root/'evidence/390enDrawer.png')
                 switch('en' if lang!='en' else 'zh-CN','#drawer')
                 switch(lang,'#drawer')
                 assert p.locator('#drawer').is_visible()

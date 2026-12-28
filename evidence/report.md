@@ -33,3 +33,23 @@ v1.1.0 增补四季触摸与键盘、缺报原因、首屏入口、缩放、未�
 
 ## v1.1.1
 四视口重放并复看截图，390CAC.png 为点按 Q2 缺数点时的局部截图。数字与单位保持同一行，触控框仍为 44×44 CSS 像素。部分缺报注入样例前三季各两段 60 万元，末季仅可画 120 万元，另一段 mrr 为空且 opening 为 1000。统一尺度下四柱高度均为 100%，末季总值仍缺报。零支出、新客月毛利 10 元时，回收期为 0.0 个月，反向达成率分母为零。两项均在浏览器与独立真值脚本中断言，未修改内置事实或真值。
+
+## Segment bar alignment / 诊断条对齐
+
+The label used to determine each bar’s origin. A shared grid now fixes the label, plot, value and action columns. Missing explanations wrap below the bar. No rate was rounded for plotting. The table shows English Q4 West Lite and North Enterprise (both 101.5%) in CSS pixels. The marker is the left edge of the 100% pseudo-element. The baseline is a9a05f8. Run python 04_rubric/languages.py to verify current geometry across all 12 rows, both locales and 14 widths before and after switching.
+
+原先标签长度会改变绘图区起点。现用统一网格，缺数原因另起一行。下表为英文默认 Q4 的西部轻享版和华北旗舰版条尾与目标线左缘坐标，单位为 CSS 像素。修复后两条条尾及目标线的差值均为零。未修改数据和达成率。
+
+|Width 宽度|Old ends 原条尾|Old markers 原基线|New ends 新条尾|New markers 新基线|
+|---|---|---|---|---|
+|1440|1127.547 / 1156.781|1125.281 / 1154.500|1183.781 / 1183.781|1181.625 / 1181.625|
+|1280|1037.906 / 1067.125|1035.704 / 1064.922|1089.813 / 1089.813|1087.750 / 1087.750|
+|768|430.922 / 460.141|427.359 / 456.578|577.453 / 577.453|573.235 / 573.235|
+|390|224.922 / 249.969|223.141 / 248.188|265.750 / 265.750|264.141 / 264.141|
+|320|186.344 / 194.906|184.891 / 193.859|202.734 / 202.734|201.672 / 201.672|
+
+## Reproducible captures / 截图复现
+
+Before this change two independent replays of a9a05f8 changed only the 1440 drawer image (125027 bytes to 129337 and 129341 bytes). The affected rectangle was the background NRR card. Repeating the selection and opening the drawer showed a live transform transition, translateY −0.521449 px, then none 55 ms later. Fonts were loaded and the same drawer control retained focus. The normal 180 ms hover transition remains enabled in the product. The browser test waits for fonts, pending transitions and two frames, checks focus and the settled transform, then compares two complete PNG captures. Playwright disables animations only during capture. No image is excluded from SHA256SUMS.
+
+原版两轮复验只有抽屉背景 NRR 卡片像素变化。实测打开时位移仍为 −0.521449 像素，55 毫秒后归零，字体与焦点状态一致。现等待字体、过渡结束和两帧布局，核对焦点和位移，再比较两次完整截图。仅截图期间禁用动画，成品保留动效。重放不改清单。

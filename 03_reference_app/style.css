@@ -39,14 +39,14 @@ text{font:12px Arial;fill:#606b83}
 #inspect{padding:9px 12px;background:#f2f3fc;border-radius:7px;color:#423ca5}
 #drivers button{width:100%;border:0;border-bottom:1px solid #eef0f6;border-radius:0;padding:10px 0}
 #drivers button:hover{background:#f5f5ff}
-.track{height:6px;background:#eef0f6;flex:1;border-radius:6px;max-width:40%}
+.track{height:6px;background:#eef0f6;width:100%;border-radius:6px}
 .track span{display:block;height:100%;border-radius:6px}
 #drivers .muted{margin:9px 0}
-#drivers strong{width:76px;text-align:right}
+
 footer{padding:18px 0}
 @media(min-width:901px) and (prefers-reduced-motion:no-preference){#cards button{transition:transform .18s}#cards button:hover{transform:translateY(-2px)}}
 @media(max-width:980px){#cards{grid-template-columns:1fr 1fr}.analysis{grid-template-columns:1fr}.head{flex-wrap:wrap}#filters{order:3;flex-basis:100%}}
-@media(max-width:620px){header span{display:none}header div{height:54px}.head{margin:16px 0}#filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}#cards{gap:9px}#cards button,.analysis section{padding:12px}.num{font-size:24px}.spark{display:none}.tag{font-size:12px}#cards .pair{display:block}#cards .pair small{display:block;margin-top:6px}#cards .row small{display:none}.unit{font-size:12px}h2{font-size:16px}#trend .row{flex-wrap:wrap}#drivers strong{width:64px}}
+@media(max-width:620px){header span{display:none}header div{height:54px}.head{margin:16px 0}#filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}#cards{gap:9px}#cards button,.analysis section{padding:12px}.num{font-size:24px}.spark{display:none}.tag{font-size:12px}#cards .pair{display:block}#cards .pair small{display:block;margin-top:6px}#cards .row small{display:none}.unit{font-size:12px}h2{font-size:16px}#trend .row{flex-wrap:wrap}}
 @media(max-width:360px){#cards{grid-template-columns:1fr}.spark{display:block}}
 .pair{gap:4px;justify-content:space-between;font-size:12px;color:#535e79;white-space:nowrap}
 .pair b{padding:3px}
@@ -57,7 +57,7 @@ em{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10
 .bar{height:83px;display:flex;flex-direction:column-reverse;width:46px;margin:6px auto}
 .bar div{border-top:1px solid white}
 #drivers button{padding:8px 0}
-#drivers strong{width:93px}
+
 dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:none;padding:26px;color:inherit}
 dialog::backdrop{background:#121b385c}
 dialog form{text-align:right}
@@ -103,7 +103,7 @@ dialog nav{float:left}
 html:lang(en) body{font-family:Arial,sans-serif}
 html:lang(en) .pair,html:lang(en) .head,html:lang(en) #cards .row,html:lang(en) #trend .row{flex-wrap:wrap}
 html:lang(en) .num{font-size:30px}
-html:lang(en) #drivers strong{width:98px}
+
 html:lang(en) .bars button{min-width:0}
 html:lang(en) .summary span{white-space:normal}
 html:lang(en) #inspect{display:flex}
@@ -126,7 +126,7 @@ html:lang(en) #inspect span:last-child{white-space:nowrap}
  html:lang(en) .summary span:first-child{width:100%}
  html:lang(en) #drivers button{font-size:12px}
  html:lang(en) .unit{font-size:12px;margin-left:1px}
- html:lang(en) #drivers strong{width:76px}
+ 
  html:lang(en) #inspect span{max-width:100%}
  dialog{padding:14px}
 }
@@ -138,3 +138,16 @@ html:lang(en) #cards .row,html:lang(en) #cards .pair{width:100%}
 html:lang(en) .pair span{display:inline-block}
 @media(max-width:700px){html:lang(en) #cards .pair span{display:block}}
 @media(max-width:620px){html:lang(en) #inspect span{white-space:normal}}
+
+/* One horizontal coordinate system for all rows, including missing values. */
+#drivers button.row{display:grid;grid-template-columns: minmax(0,36%) minmax(0,1fr) 84px 9px;gap:6px;text-align:left}
+#drivers strong{text-align:right;overflow-wrap:anywhere}
+#drivers button>span{overflow-wrap:anywhere}
+@media(max-width:620px){
+ #drivers button.row{grid-template-columns:minmax(0,38%) minmax(0,1fr) 69px 7px;gap:4px}
+ html:lang(en) [data-metric="0"] .unit{display:block;letter-spacing:normal}
+ html:lang(en) [data-metric="0"] .pair span{white-space:normal}
+}
+
+#drivers button>div:last-child{grid-column:4;grid-row:1}
+#drivers strong.missing{grid-column:1/4;grid-row:2;text-align:left;color:#535e79!important;font-weight:400}

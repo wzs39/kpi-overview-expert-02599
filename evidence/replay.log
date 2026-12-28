@@ -29,6 +29,7 @@ $ python 04_rubric/browser.py
 Windows 11 3.13.1 playwright 1.62.0
 Chromium 151.0.7922.34
 1440 touch keyboard Q1-Q4, missing reason, focus, drawer, font >=12 OK
+1440 drawer settled, independent second capture byte-identical
 80 filters x 6 cards x 4 displayed values exact
 zero rate, exclusion, partial null, zero bars, resize, empty and escaped CSV OK
 partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
@@ -47,16 +48,26 @@ partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
 390 844 layout trend stack alert drill export empty reset 6 metrics OK, errors []
 Exit Code 0
 $ python 04_rubric/languages.py
+en 1440 ends [1183.781, 1183.781] target 1181.625 axis spread 0
 en 390 drawer open min hit px 46
 en 844 drawer open min hit px 46
 en 320 drawer open min hit px 46
 en 1440 drawer open min hit px 46
+en 1280 ends [1089.812, 1089.812] target 1087.75 axis spread 0
+en 768 ends [577.453, 577.453] target 573.235 axis spread 0
+en 390 ends [265.75, 265.75] target 264.141 axis spread 0
+en 320 ends [202.734, 202.734] target 201.672 axis spread 0
 en Q4 alert > chart > South Enterprise > 11 measures > CSV exact > reset OK
 en 1920 exact, tiny 16 14 widths OK
+zh-CN 1440 ends [1183.781, 1183.781] target 1181.625 axis spread 0
 zh-CN 390 drawer open min hit px 46
 zh-CN 844 drawer open min hit px 46
 zh-CN 320 drawer open min hit px 46
 zh-CN 1440 drawer open min hit px 46
+zh-CN 1280 ends [1089.812, 1089.812] target 1087.75 axis spread 0
+zh-CN 768 ends [577.453, 577.453] target 573.235 axis spread 0
+zh-CN 390 ends [265.75, 265.75] target 264.141 axis spread 0
+zh-CN 320 ends [202.734, 202.734] target 201.672 axis spread 0
 zh-CN Q4 alert > chart > South Enterprise > 11 measures > CSV exact > reset OK
 zh-CN 1920 exact, tiny 16 14 widths OK
 Storage blocked fallback OK

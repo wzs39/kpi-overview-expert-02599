@@ -18,7 +18,15 @@ with sync_playwright() as pw:
         page.set_default_timeout(3000)
         page.click('#language [lang="zh-CN"]')
         def snap(tag):
-            page.screenshot(path=root/f'evidence/{w}{tag}.png',full_page=tag=='overview')
+            page.evaluate("""async()=>{
+              await document.fonts.ready
+              await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})))
+              await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))
+            }""")
+            if tag=='drawer':
+                assert page.evaluate("""()=>document.activeElement.closest('dialog')!==null &&
+                    getComputedStyle(document.querySelector('[data-metric="1"]')).transform==='none'""")
+            page.screenshot(animations='disabled',path=root/f'evidence/{w}{tag}.png',full_page=tag=='overview')
         def pick(i,s):
             page.locator('select').nth(i).select_option(s)
         def layout():
@@ -52,7 +60,7 @@ with sync_playwright() as pw:
             if i==1:
                 assert '新客月毛利缺报' in page.inner_text('#inspect')
                 assert page.eval_on_selector('#inspect','e=>e.scrollWidth<=e.clientWidth && [...e.children].every(c=>getComputedStyle(c).whiteSpace==="nowrap")')
-                if w==390: page.locator('#trend').screenshot(path=root/'evidence/390CAC.png')
+                if w==390: page.locator('#trend').screenshot(animations='disabled',path=root/'evidence/390CAC.png')
             pt.focus()
             page.keyboard.press('Enter')
             assert f'2026Q{i+1}' in page.inner_text('#inspect')
@@ -92,6 +100,10 @@ with sync_playwright() as pw:
         assert '华南 / 旗舰版' in page.inner_text('#drawer')
         assert page.locator('#drawer p.row b').all_inner_texts()==[str(v) for v in list(next(r for r in data if list(r.values())[:3]==['2026Q4','华南','旗舰版']).values())[3:]]
         if w in [390,1440]:snap('drawer')
+        if w==1440:
+            baseline=(root/'evidence/1440drawer.png').read_bytes()
+            assert page.screenshot(animations='disabled')==baseline
+            print('1440 drawer settled, independent second capture byte-identical')
         page.keyboard.press('Escape')
         with page.expect_download() as download:
             page.click('#export')

@@ -153,7 +153,7 @@ function renderContent(keep=false){
  const count=ranked.filter(o=>o.rate<limit).length
  $('drivers').innerHTML=`<div class="row"><h2>${codes[selected]} 切片诊断</h2><span class="${count?'bad':'good'}">${count} 项预警</span></div>
  <div class="muted">达成率低于 ${limit}% 预警 · 竖线为 100% 目标 · 点行查明细</div>`+
- ranked.map(({r,rate},i)=>`<button class="row" data-detail="${i}"><span>${r.area} · ${r.tier}</span><div class="track" style="--target:${10000/scale}%"><span style="width:${100*(rate||0)/scale}%;background:${rate<limit?'#d95d40':rate>=100?'#188674':'#939bb0'}"></span></div><strong style="color:${rate<limit?'#af351e':'inherit'}">${rate<limit?'⚠ ':''}${isFinite(rate)?fmt(rate)+'%':reason([r])}</strong>›</button>`).join('')
+ ranked.map(({r,rate},i)=>`<button class="row" data-detail="${i}"><span>${r.area} · ${r.tier}</span><div class="track" style="--target:${10000/scale}%"><span style="width:${100*(rate||0)/scale}%;background:${rate<limit?'#d95d40':rate>=100?'#188674':'#939bb0'}"></span></div><strong class="${isFinite(rate)?'':'missing'}" style="color:${rate<limit?'#af351e':'inherit'}">${rate<limit?'⚠ ':''}${isFinite(rate)?fmt(rate)+'%':reason([r])}</strong><div aria-hidden="true">›</div></button>`).join('')
  $('drivers').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{
   const {r,x,rate,goal}=ranked[i]
   const dialog=$('drawer') as HTMLDialogElement
