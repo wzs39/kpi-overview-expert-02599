@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510">
+<rect width="900" height="510" fill="#f3f5fa"/>
+<rect width="900" height="48" fill="#161f3d"/>
+<g fill="white" stroke="#d3d9ea">
+<rect x="24" y="106" width="272" height="80" rx="12"/><rect x="314" y="106" width="272" height="80" rx="12" stroke="#564fd4"/><rect x="604" y="106" width="272" height="80" rx="12"/>
+<rect x="24" y="200" width="272" height="80" rx="12"/><rect x="314" y="200" width="272" height="80" rx="12"/><rect x="604" y="200" width="272" height="80" rx="12"/>
+<rect x="24" y="298" width="522" height="190" rx="12"/><rect x="562" y="298" width="314" height="190" rx="12"/></g>
+<g fill="#192342" font-family="sans-serif" font-size="16"><text x="24" y="30" fill="white">折线云　经营分析中心</text><text x="24" y="82">经营总览　　　　　　　　　　　　季度　区域　产品线　阈值　导出　重置</text>
+<text x="46" y="138">ARR</text><text x="336" y="138">NRR</text><text x="626" y="138">CAC</text><text x="46" y="232">毛利率</text><text x="336" y="232">活跃留存</text><text x="626" y="232">SLA</text>
+<text x="46" y="330">四季趋势与当季构成</text><text x="586" y="330">异常排序 → 单切片</text></g>
+<path d="M50 355L202 346L354 365L510 401" stroke="#564fd4" stroke-width="4" fill="none"/>
+<path d="M50 375H510" stroke="#bd6924" stroke-dasharray="6 6"/>
+<path d="M586 360H675" stroke="#b43c28" stroke-width="7"/><path d="M586 398H800M586 436H822" stroke="#007260" stroke-width="7"/>
+</svg>
