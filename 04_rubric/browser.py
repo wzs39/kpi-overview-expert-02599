@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     print('Chromium',browser.version)
     errors=[]
     for w,h in [(1440,900),(1280,720),(768,1024),(390,844)]:
-        page=browser.new_page(viewport=dict(width=w,height=h),offline=True,has_touch=True)
+        page=browser.new_page(viewport=dict(width=w,height=h),offline=True,has_touch=True,reduced_motion="reduce")
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
         page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
@@ -186,3 +186,4 @@ with sync_playwright() as pw:
         print(w,h,'layout trend stack alert drill export empty reset 6 metrics OK, errors',errors,flush=True)
         page.close()
     browser.close()
+

@@ -53,3 +53,7 @@ The label used to determine each bar’s origin. A shared grid now fixes the lab
 Before this change two independent replays of a9a05f8 changed only the 1440 drawer image (125027 bytes to 129337 and 129341 bytes). The affected rectangle was the background NRR card. Repeating the selection and opening the drawer showed a live transform transition, translateY −0.521449 px, then none 55 ms later. Fonts were loaded and the same drawer control retained focus. The normal 180 ms hover transition remains enabled in the product. The browser test waits for fonts, pending transitions and two frames, checks focus and the settled transform, then compares two complete PNG captures. Playwright disables animations only during capture. No image is excluded from SHA256SUMS.
 
 原版两轮复验只有抽屉背景 NRR 卡片像素变化。实测打开时位移仍为 −0.521449 像素，55 毫秒后归零，字体与焦点状态一致。现等待字体、过渡结束和两帧布局，核对焦点和位移，再比较两次完整截图。仅截图期间禁用动画，成品保留动效。重放不改清单。
+
+Waiting alone still left a 3 × 6 px difference in the rounded corner of the previously animated card in one concurrent replay. The evidence browser now requests reduced motion before navigation to prevent that compositing transition from starting. languages.py retains normal motion. No production animation was removed.
+
+仅等待动画完成时，并发复测仍在圆角处观察到 3 × 6 像素范围的差异。browser.py 现从导航前就选择减少动效，避免触发动画合成，languages.py 仍验证正常动效环境。
