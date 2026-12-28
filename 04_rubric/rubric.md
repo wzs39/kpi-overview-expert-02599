@@ -1,3 +1,63 @@
+# Acceptance tests
+
+Score each row 2 for pass or 0 for fail. Full score and passing score are 100. Start unassessed. Apply the same criteria in both languages. Use the logs, screenshots and scripts in this package and manually verify visual criteria. Oracle keys combine quarter, region, plan and lag (1 for QoQ, 4 for YoY). The six arrays follow card order and contain current, prior, difference and attainment. Require exact displayed precision.
+
+|ID|Pass condition|Status|
+|---|---|---|
+|1|48 unique 2026 keys|Unassessed|
+|2|47 unique 2025 baseline keys|Unassessed|
+|3|CSV and JSON match field by field|Unassessed|
+|4|Independent Python calculation exits 0|Unassessed|
+|5|TypeScript build exits 0|Unassessed|
+|6|No HTTP requests on local launch at all four sizes|Unassessed|
+|7|No console errors at all four sizes|Unassessed|
+|8|Actuals match the oracle for all six cards across 80 filter sets|Unassessed|
+|9|Year-over-year changes match for all 480 cases|Unassessed|
+|10|Quarter-over-quarter changes match for all 480 cases|Unassessed|
+|11|Attainment matches for all 480 cases|Unassessed|
+|12|Q4 ARR uses the closing snapshot only and equals 5760.7 in CNY 10,000 units|Unassessed|
+|13|Weighted Q4 NRR is 97.8%|Unassessed|
+|14|Both Q4 payback increases are unfavorable|Unassessed|
+|15|West Standard has no Q1 year-over-year comparison|Unassessed|
+|16|North Standard Q4 SLA shows no value or dangling unit|Unassessed|
+|17|Overall Q2 payback shows no value or dangling unit|Unassessed|
+|18|West Lite Q1 clears the previous charts and list|Unassessed|
+|19|Reset restores Q4 overall NRR with 12 rows|Unassessed|
+|20|Every card selects its trend|Unassessed|
+|21|Default dashed target is 105%|Unassessed|
+|22|Every quarterly CAC hit area measures at least 44 × 44 CSS pixels|Unassessed|
+|23|Tapping each point shows its quarter|Unassessed|
+|24|Focusing each point and pressing Enter shows its quarter|Unassessed|
+|25|Q2 payback identifies missing monthly gross profit from new customers|Unassessed|
+|26|The line breaks at Q2 payback|Unassessed|
+|27|Resizing preserves the inspected quarter|Unassessed|
+|28|Four ARR bars each have three layers and label the CNY 10,000 scale|Unassessed|
+|29|A single-plan tooltip shows only the selected plan|Unassessed|
+|30|Zero MRR across all quarters produces valid heights|Unassessed|
+|31|Only South Enterprise triggers the default NRR alert|Unassessed|
+|32|Thresholds of 90, 95 and 100 flag 0, 2 and 5 cards respectively|Unassessed|
+|33|Equality with the threshold does not trigger an alert|Unassessed|
+|34|Bars share a scale above target and show a 100% marker|Unassessed|
+|35|Zero attainment precedes positive values and missing values come last|Unassessed|
+|36|Partial input gaps affect only dependent metrics|Unassessed|
+|37|The opening summary shows 107.7% after exclusion and disclaims causality|Unassessed|
+|38|The summary opens South Enterprise directly|Unassessed|
+|39|All 11 drawer measures match the record|Unassessed|
+|40|Escape closes the drawer|Unassessed|
+|41|The drawer identifies unreported records|Unassessed|
+|42|CSV preserves the selected source values|Unassessed|
+|43|An unreported row exports 11 blank measures|Unassessed|
+|44|CSV handles reordered keys, quotes and commas|Unassessed|
+|45|Three desktop columns and two tablet and phone columns with at most 1 px width difference per row|Unassessed|
+|46|No horizontal scrolling or obscured ticks or legends at the four test sizes|Unassessed|
+|47|Visible default text is at least 12 CSS pixels|Unassessed|
+|48|Seven text color pairs achieve at least 4.5:1 contrast|Unassessed|
+|49|Lite bars achieve at least 3:1 against white|Unassessed|
+|50|The SHA manifest verifies|Unassessed|
+
+
+---
+
 # 二元验收
 
 满分 100，及格线 100，初始未评。每项通过得 2 分，否则 0 分。核对 evidence/replay.log、截图、browser.py 和 metrics.py，未自动覆盖的项目按题面手测。

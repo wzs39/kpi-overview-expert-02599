@@ -1,3 +1,19 @@
+# Bilingual regression notes
+
+Run the root README procedure on a disposable copy. The replay builds once for both locales and runs browser.py for the original Chinese flow and languages.py for the bilingual matrix. The raw first-release log is original-replay.log. Current results are in replay.log. Screenshots named by width with en show English, overview shows Chinese. The four main sizes are 1440×900, 1280×720, 768×1024 and 390×844. Additional tests cover breakpoints from 320 to 1161 CSS pixels. These are offline Playwright Chromium simulations, not physical devices or other engines. Text checks cover tested states and do not assess screen reader pronunciation.
+
+The prior review measured 21.66 CSS pixels for a CAC hit area after narrowing a window with the drawer open. The former resize guard skipped chart layout. A ResizeObserver now recalculates the plot from its actual width without replacing the drawer. The new transparent targets measure 46 × 46 CSS pixels, including the missing quarter. Keyboard focus and selection are tested across resize and language changes.
+
+Of 960 comparison slots, 16 nonzero values round to 0.0. The dictionary requires raw comparisons and one displayed decimal. For Q1 2026 overall QoQ, payback fell about 0.04103 months (favorable), margin fell about 0.02732 pp (unfavorable) and SLA rose about 0.02188 pp (favorable). Arrows and accessible higher-precision labels preserve direction without negative zero. No threshold or oracle values changed.
+
+The scanner checks text for eight patterns and screens PNG chunk types. It cannot detect all private information or read image pixels. No remote platform or external similarity check is part of replay.
+
+## 双语复测
+
+共用同一构建，browser.py 重放中文流程，languages.py 覆盖双语与临界宽度。原版原始输出保留在 original-replay.log。原先抽屉打开时跳过尺寸更新，盲验记录触点缩至 21.66 像素。现按容器实际宽度独立重绘，触点实测 46×46 像素。960 个比较位中 16 个非零值舍入成 0.0，按未舍入值判方向。2026Q1 全量环比，回收期约降 0.04103 月为有利，毛利率约降 0.02732 个百分点为不利，工单达标率约升 0.02188 个百分点为有利。未修改原始输入、真值或阈值。
+
+---
+
 # 自测记录
 
 从独立复制目录重建，浏览器 context 离线并监测 HTTP(S)、控制台 error 与页面异常。命令、版本、输出与退出码见 replay.log。无头 Chromium 以 CSS 像素模拟视口，未在实体手机或其他引擎验证。

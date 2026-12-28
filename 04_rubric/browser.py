@@ -16,6 +16,7 @@ with sync_playwright() as pw:
         page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
         page.goto((root/'03_reference_app/index.html').as_uri())
         page.set_default_timeout(3000)
+        page.click('#language [lang="zh-CN"]')
         def snap(tag):
             page.screenshot(path=root/f'evidence/{w}{tag}.png',full_page=tag=='overview')
         def pick(i,s):
@@ -45,7 +46,7 @@ with sync_playwright() as pw:
         for i in range(4):
             pt=page.locator('[data-point]').nth(i)
             box=pt.bounding_box()
-            assert box['width']>=43.9 and box['height']>=43.9,box
+            assert box['width']>=44 and box['height']>=44,box
             pt.tap()
             assert f'2026Q{i+1}' in page.inner_text('#inspect')
             if i==1:

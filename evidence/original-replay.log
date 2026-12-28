@@ -1,0 +1,50 @@
+$ node --version
+v24.18.0
+Exit Code 0
+$ node $TSC_JS --version
+Version 5.9.3
+Exit Code 0
+$ python 02_inputs/generate.py
+facts 95
+Exit Code 0
+$ python 04_rubric/truth.py
+oracle partial ARR missing, CAC 0.0 reverse undefined OK
+oracle 160 slices [['5760.7', '5529.9', '230.8', '120.0'], ['97.8', '104.3', '-6.5', '93.2'], ['10.6', '10.1', '0.5', '94.3'], ['78.9', '80.4', '-1.5', '98.7'], ['90.8', '91.0', '-0.1', '98.7'], ['96.5', '96.9', '-0.5', '99.5']]
+Exit Code 0
+$ node $TSC_JS -p 03_reference_app
+Exit Code 0
+$ python 04_rubric/metrics.py
+CSV matches JSON, 48 current rows, missing prior OK, unweighted NRR 103.641 vs 97.8
+192342 ffffff contrast 15.44
+606b83 f3f5fa contrast 4.9
+b43c28 ffede9 contrast 5.13
+007260 dcf7ee contrast 5.2
+545d76 eef1f7 contrast 5.79
+ace4db 161f3d contrast 11.46
+423ca5 f2f3fc contrast 7.85
+light tier contrast 4.36
+Exit Code 0
+$ python 04_rubric/browser.py
+Windows 11 3.13.1 playwright 1.62.0
+Chromium 151.0.7922.34
+1440 touch keyboard Q1-Q4, missing reason, focus, drawer, font >=12 OK
+80 filters x 6 cards x 4 displayed values exact
+zero rate, exclusion, partial null, zero bars, resize, empty and escaped CSV OK
+partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
+1440 900 layout trend stack alert drill export empty reset 6 metrics OK, errors []
+1280 touch keyboard Q1-Q4, missing reason, focus, drawer, font >=12 OK
+zero rate, exclusion, partial null, zero bars, resize, empty and escaped CSV OK
+partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
+1280 720 layout trend stack alert drill export empty reset 6 metrics OK, errors []
+768 touch keyboard Q1-Q4, missing reason, focus, drawer, font >=12 OK
+zero rate, exclusion, partial null, zero bars, resize, empty and escaped CSV OK
+partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
+768 1024 layout trend stack alert drill export empty reset 6 metrics OK, errors []
+390 touch keyboard Q1-Q4, missing reason, focus, drawer, font >=12 OK
+zero rate, exclusion, partial null, zero bars, resize, empty and escaped CSV OK
+partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
+390 844 layout trend stack alert drill export empty reset 6 metrics OK, errors []
+Exit Code 0
+$ python 04_rubric/check.py --scan
+PII and secret scan 8 patterns, text, available manifest and PNG chunk allowlist, hits []
+Exit Code 0

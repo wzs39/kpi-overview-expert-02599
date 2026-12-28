@@ -23,6 +23,7 @@ b43c28 ffede9 contrast 5.13
 ace4db 161f3d contrast 11.46
 423ca5 f2f3fc contrast 7.85
 light tier contrast 4.36
+50 bilingual rubric pairs and 100 points verified
 Exit Code 0
 $ python 04_rubric/browser.py
 Windows 11 3.13.1 playwright 1.62.0
@@ -44,6 +45,21 @@ partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
 zero rate, exclusion, partial null, zero bars, resize, empty and escaped CSV OK
 partial ARR label, heights 100/100/100/100, zero CAC summary/card/drawer OK
 390 844 layout trend stack alert drill export empty reset 6 metrics OK, errors []
+Exit Code 0
+$ python 04_rubric/languages.py
+en 390 drawer open min hit px 46
+en 844 drawer open min hit px 46
+en 320 drawer open min hit px 46
+en 1440 drawer open min hit px 46
+en Q4 alert > chart > South Enterprise > 11 measures > CSV exact > reset OK
+en 1920 exact, tiny 16 14 widths OK
+zh-CN 390 drawer open min hit px 46
+zh-CN 844 drawer open min hit px 46
+zh-CN 320 drawer open min hit px 46
+zh-CN 1440 drawer open min hit px 46
+zh-CN Q4 alert > chart > South Enterprise > 11 measures > CSV exact > reset OK
+zh-CN 1920 exact, tiny 16 14 widths OK
+Storage blocked fallback OK
 Exit Code 0
 $ python 04_rubric/check.py --scan
 PII and secret scan 8 patterns, text, available manifest and PNG chunk allowlist, hits []

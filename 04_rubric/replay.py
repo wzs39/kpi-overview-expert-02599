@@ -9,7 +9,7 @@ with open('evidence/replay.log','wb') as log:
     for args in [['node','--version'],['node',tsc,'--version'],
         ['python','02_inputs/generate.py'],['python','04_rubric/truth.py'],
         ['node',tsc,'-p','03_reference_app'],['python','04_rubric/metrics.py'],
-        ['python','04_rubric/browser.py'],['python','04_rubric/check.py','--scan']]:
+        ['python','04_rubric/browser.py'],['python','04_rubric/languages.py'],['python','04_rubric/check.py','--scan']]:
         command=' '.join('$TSC_JS' if x==tsc else x for x in args)
         if args[0]=='python':args[0]=sys.executable
         result=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)

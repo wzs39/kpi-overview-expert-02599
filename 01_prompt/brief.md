@@ -1,3 +1,22 @@
+# Foldline quarterly review · synthetic client brief
+
+I lead operations analysis at a fictional B2B collaboration service. Sales reports growing recurring revenue while customer success sees existing accounts shrink. Build an offline dashboard that lets leadership decide where to follow up. Supply TypeScript source, reproducible build instructions and test evidence. The following requests are cumulative.
+
+## V1 · Overview
+Start at Q4 2026 with all regions and plans. Show a non-causal comparison excluding South Enterprise (107.7% NRR) with a direct link to details. Follow it immediately with six cards for ARR, NRR, CAC payback, gross margin, active account retention and ticket SLA compliance. Show actual, units, attainment and year-over-year and quarter-over-quarter differences. Preserve missing values and treat shorter payback as better. Use three columns at 1440×900 and 1280×720 and two at 768×1024 and 390×844. Make selection clear, keep text at least 12 CSS pixels with 4.5:1 contrast, avoid horizontal scrolling and keep labels unobstructed.
+
+## V2 · Investigation
+Filter by 2026 quarter, region and plan. Select a metric to inspect four trailing quarters and the selected target, starting with NRR. Stack closing ARR by plan. Support mouse, keyboard and touch. Rank region-plan pairs by attainment, missing last. Show the weakest valid segment and recompute without it where possible. Open one record in a right drawer with formula, target and inputs. Escape closes it.
+
+## V3 · Action
+Flag attainment strictly below 90%, 95% (default) or 100% using color and text or symbols. Refresh counts immediately. Export all filtered source rows, including unreported records, to UTF-8 CSV regardless of alert settings. Empty selections clear stale content. Reset all filters in one action. Show keyboard focus and respect reduced motion.
+
+## Language update / 双语补充
+Default to English, support instant Simplified Chinese switching and retain state. Preserve the presented precision and show sub-precision direction. Keep every quarterly target at least 44 × 44 CSS pixels during drawer resize.
+首次默认英语，可即时切换简体中文，保留操作状态。微小变化保留方向，抽屉缩放时季度触点不小于 44 × 44 CSS 像素。
+
+---
+
 # 折线云经营会委托单 · 合成场景
 
 我是企业协作软件「折线云」的经营分析负责人。季度会上，销售说年化收入在增长，客户成功团队却说老客在流失。请用附件做一个可直接打开的中文经营总览，让负责人先判断是否达标，再定位最值得回访的区域和产品线。品牌、委托、数据均属虚构。交付一页离线静态作品、TypeScript 源码、构建方法和复算证据。以下迭代累积生效。

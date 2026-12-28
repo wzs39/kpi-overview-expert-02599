@@ -1,1 +1,1 @@
-{"compilerOptions":{"target":"ES2020","strict":true,"noEmitOnError":true},"files":["app.ts"]}
+{"compilerOptions":{"target":"ES2020","strict":true,"noEmitOnError":true},"files":["locale.ts","app.ts"]}

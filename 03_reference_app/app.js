@@ -39,8 +39,10 @@ function fmt(x) {
 }
 function change(x, i, label) {
     const v = fmt(x);
-    const cls = v === '—' || v === '0.0' ? 'flat' : (i === 2 ? x < 0 : x > 0) ? 'good' : 'bad';
-    return `<span>${label} <b class="${cls}">${x > 0 && v !== '0.0' ? '+' : ''}${v}${v === '—' ? '' : units[i] === '%' ? 'pp' : units[i]}</b></span>`;
+    const cls = v === '—' || x === 0 ? 'flat' : (i === 2 ? x < 0 : x > 0) ? 'good' : 'bad';
+    const tiny = x !== 0 && v === '0.0';
+    const precision = tiny ? '原始变化 ' + x.toPrecision(10) + (units[i] === '%' ? 'pp' : units[i]) : '';
+    return `<span>${label} <b title="${precision}" aria-label="${precision}" class="${cls}">${tiny ? (x > 0 ? "↑" : "↓") : ""}${x > 0 && v !== '0.0' ? '+' : ''}${v}${v === '—' ? '' : units[i] === '%' ? 'pp' : units[i]}</b></span>`;
 }
 const zeroReason = '回收期为零，反向达成率不可计算';
 function reason(data) {
@@ -57,7 +59,7 @@ function reason(data) {
     return '字段缺失或分母为零';
 }
 function line(values, goal, mini = false) {
-    const w = mini ? 110 : Math.max(260, $('trend').clientWidth - (innerWidth <= 620 ? 26 : 46)), h = mini ? 38 : 181;
+    const w = mini ? 110 : Math.max(240, $('plot').getBoundingClientRect().width), h = mini ? 38 : 181;
     const valid = values.filter(Number.isFinite);
     if (!valid.length && mini)
         return '';
@@ -73,7 +75,7 @@ function line(values, goal, mini = false) {
         const label = ok ? fmt(v) + units[selected] : reason(subset(quarters.indexOf(periods[i])));
         if (ok)
             path += (Number.isFinite(values[i - 1]) ? 'L' : 'M') + x + ' ' + y;
-        dots += `<g ${mini ? '' : `tabindex="0" role="button" data-point="${i}" aria-label="${periods[i]} ${label}"`}>${mini ? '' : `<rect x="${x - 22}" y="${y - 22}" width="44" height="44" fill="transparent"/>`}${ok ? `<circle cx="${x}" cy="${y}" r="${mini ? 2 : 5}" fill="#564fd4" stroke="white" stroke-width="2"/>` : `<text x="${x}" y="${y + 4}" text-anchor="middle">缺数</text>`}</g>`;
+        dots += `<g ${mini ? '' : `tabindex="0" role="button" data-point="${i}" aria-label="${periods[i]} ${label}"`}>${mini ? '' : `<rect x="${x - 23}" y="${y - 23}" width="46" height="46" fill="transparent"/>`}${ok ? `<circle cx="${x}" cy="${y}" r="${mini ? 2 : 5}" fill="#564fd4" stroke="white" stroke-width="2"/>` : `<text x="${x}" y="${y + 4}" text-anchor="middle">缺数</text>`}</g>`;
     });
     let grid = mini ? '' : [hi, (hi + lo) / 2, lo].map(v => `<path d="M${left} ${Y(v)} H${right}" stroke="#e6e9f1"/><text x="0" y="${Y(v) + 4}">${fmt(v)}</text>`).join('') +
         periods.map((q, i) => `<text text-anchor="middle" x="${X(i)}" y="175">${q}</text>`).join('') +
@@ -81,12 +83,24 @@ function line(values, goal, mini = false) {
     return `<svg class="${mini ? 'spark' : ''}" viewBox="0 0 ${w} ${h}">${grid}<path d="${path}" fill="none" stroke="#564fd4" stroke-linejoin="round" stroke-width="${mini ? 2 : 3}"/>${dots}</svg>`;
 }
 let periods = [];
+let detail = 0, fromSummary = false;
+$('drawer').addEventListener('close', () => {
+    const trigger = fromSummary ? $('focus').querySelector('button') : $('drivers').querySelectorAll('button')[detail];
+    trigger?.focus({ preventScroll: true });
+});
 function render(keep = false) {
+    drawPlot = () => { };
+    renderContent(keep);
+    localize(document.querySelector('main'));
+}
+let drawPlot = () => { };
+function renderContent(keep = false) {
     if (!keep) {
         checkpoint = 3;
         stack = false;
     }
-    $('drawer').replaceChildren();
+    if (!$('drawer').hasAttribute('open'))
+        $('drawer').replaceChildren();
     const t = quarters.indexOf(value(0)), rows = subset(t), limit = +value(3);
     const history = [t - 3, t - 2, t - 1, t].map(k => stats(subset(k)));
     periods = quarters.slice(t - 3, t + 1);
@@ -110,7 +124,6 @@ function render(keep = false) {
  <div id="plot"></div><div id="inspect" aria-live="polite"></div>
  <div class="row stacktitle"><h3>期末 ARR 构成（万元）</h3><small>${colors.map((c, i) => `<em style="background:${c}"></em>${tiers[i + 1]}`).join('')}</small></div>
  <div class="bars">${breakdown.map((a, i) => `<button data-bar="${i}" aria-label="${periods[i]} ARR 构成（万元）">${partial[i] ? "— 部分缺报" : fmt(totals[i])}<div class="bar">${a.map((v, j) => `<div style="background:${colors[j]};height:${(v || 0) / peak * 100}%"></div>`).join('')}</div>${periods[i]}</button>`).join('')}</div>`;
-    $('plot').innerHTML = line(history.map(h => h[selected].x), m.goal);
     function inspect(i, bar = false) {
         checkpoint = i;
         stack = bar;
@@ -122,16 +135,25 @@ function render(keep = false) {
             el.textContent = text;
             return el;
         }));
+        localize($('inspect'));
     }
     inspect(checkpoint, stack);
-    $('trend').querySelectorAll('[data-point],[data-bar]').forEach(el => {
-        const show = () => inspect(Number(el.dataset.point ?? el.dataset.bar), el.hasAttribute('data-bar'));
-        el.onclick = el.onfocus = el.onmouseenter = show;
-        el.onkeydown = e => { if (['Enter', ' '].includes(e.key)) {
-            e.preventDefault();
-            show();
-        } };
-    });
+    drawPlot = () => {
+        const active = document.activeElement?.dataset?.point;
+        $('plot').innerHTML = line(history.map(h => h[selected].x), m.goal);
+        localize($('plot'));
+        $('trend').querySelectorAll('[data-point],[data-bar]').forEach(el => {
+            const show = () => inspect(Number(el.dataset.point ?? el.dataset.bar), el.hasAttribute('data-bar'));
+            el.onclick = el.onfocus = el.onmouseenter = show;
+            el.onkeydown = e => { if (['Enter', ' '].includes(e.key)) {
+                e.preventDefault();
+                show();
+            } };
+        });
+        if (active != null)
+            $('plot').querySelector('[data-point="' + active + '"]')?.focus({ preventScroll: true });
+    };
+    drawPlot();
     const ranked = rows.map(r => ({ r, ...stats([r])[selected] })).sort((a, b) => (isFinite(a.rate) ? a.rate : Infinity) - (isFinite(b.rate) ? b.rate : Infinity) || areas.indexOf(a.r.area) - areas.indexOf(b.r.area) || tiers.indexOf(a.r.tier) - tiers.indexOf(b.r.tier));
     const worst = ranked.find(o => isFinite(o.rate));
     if (worst) {
@@ -153,7 +175,15 @@ function render(keep = false) {
   <h2>${names[selected]}　${isFinite(x) ? fmt(x) + units[selected] : reason([r])}</h2><p>${!reported(r) ? '本期未报送，无法核算' : `目标 ${goal}${units[selected]} · 达成 ${isFinite(rate) ? fmt(rate) + '%' : selected === 2 && x === 0 ? zeroReason : '不可计算'}`}　${rate < limit ? '⚠ 预警' : ''}</p>
   <p>${['月经常性收入 × 12 ÷ 10000', '一年前同群本期 MRR ÷ 原 MRR', '获客费用 ÷ 新客月毛利', '（收入 − 成本）÷ 收入', '留存账户 ÷ 上季活跃', '按时工单 ÷ 应考核工单'][selected]}</p>
   ${['月经常性收入', '一年前存量 MRR', '同群本期 MRR', '获客费用', '新客月毛利', '收入', '成本', '上季活跃', '留存账户', '应考核工单', '按时工单'].map((k, j) => `<p class="row">${k}<b>${r[fields[j + 3]] ?? '—'}</b></p>`).join('')}<small>金额单位为元，数量为户或单</small>`;
-        dialog.showModal();
+        if (!dialog.open)
+            fromSummary = $('focus').contains(document.activeElement);
+        detail = i;
+        const nav = document.createElement('nav');
+        dialog.prepend(nav);
+        languageBar(nav);
+        localize(dialog);
+        if (!dialog.open)
+            dialog.showModal();
     });
 }
 controls.forEach(c => c.onchange = () => render());
@@ -168,13 +198,41 @@ $('cards').onclick = e => {
 $('reset').onclick = () => { controls.forEach(c => c.selectedIndex = 0); selected = 1; render(); };
 $('export').onclick = () => {
     const rows = subset(quarters.indexOf(value(0)));
-    const csv = [fields, ...rows.map(r => fields.map(k => r[k]))].map(a => a.map(csvCell).join(',')).join('\r\n');
+    const cols = lang === 'en' ? [...fields, 'region_en', 'plan_en'] : fields;
+    const csv = [cols, ...rows.map(r => cols.map(k => k === 'region_en' ? tr(r.area) : k === 'plan_en' ? tr(r.tier) : r[k]))].map(a => a.map(csvCell).join(',')).join('\r\n');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
-    link.download = value(0) + value(1) + value(2) + '.csv';
+    link.download = [value(0), tr(value(1)), tr(value(2)), lang].join('_') + '.csv';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
-window.onresize = () => { if (!$('drawer').hasAttribute('open'))
-    render(true); };
-render();
+function languageBar(nav) {
+    nav.setAttribute('aria-label', tr('语言'));
+    nav.innerHTML = ['en', 'zh-CN'].map(l => `<button type="button" lang="${l}" data-lang="${l}" aria-pressed="${lang === l}">${l === 'en' ? 'English' : '简体中文'}</button>`).join('');
+    nav.querySelectorAll('button').forEach(b => b.onclick = () => {
+        lang = b.dataset.lang;
+        try {
+            localStorage.setItem('foldline.locale', lang);
+        }
+        catch { }
+        const dialog = $('drawer');
+        const pos = dialog.scrollTop;
+        refresh();
+        if (dialog.open) {
+            $('drivers').querySelectorAll('button')[detail].click();
+            dialog.scrollTop = pos;
+        }
+        ;
+        (dialog.open ? dialog : $('language')).querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+    });
+}
+function refresh() {
+    document.documentElement.lang = lang;
+    document.title = tr('折线云 · 经营总览');
+    $('drawer').setAttribute('aria-label', tr('异常明细'));
+    languageBar($('language'));
+    localize(document.querySelector('header'));
+    render(true);
+}
+refresh();
+new ResizeObserver(() => drawPlot()).observe($('trend'));

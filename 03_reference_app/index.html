@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>折线云 · 经营总览</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<header><div class="wrap"><b><i></i>折线云</b><span>经营分析中心</span><small>●　合成数据　 /　数据截至 2026Q4</small></div></header>
+<header><div class="wrap"><b><i></i>折线云</b><span>经营分析中心</span><small>●　合成数据　 /　数据截至 2026Q4</small><nav id="language"></nav></div></header>
 <main class="wrap">
 <section class="head"><h1>经营总览</h1>
 <div id="filters"></div><button id="reset">↺ 重置</button></section>
@@ -14,8 +14,8 @@
 <section id="trend"></section>
 <section id="drivers"></section>
 </div>
-<footer>金额均为人民币　 ·　变化值按未舍入数据计算　 ·　— 表示数据不足</footer>
+<footer>金额均为人民币　 ·　变化值按未舍入数据计算　 ·　— 表示数据不足<br>方向按原值，箭头表示小于显示精度的非零变化 · 用 Tab 聚焦，按 Enter 或空格查看季度，按 Esc 关闭明细</footer>
 </main><dialog id="drawer" aria-label="异常明细"></dialog>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="locale.js"></script><script src="app.js"></script>
 </html>
 

@@ -7,301 +7,402 @@
       "id": 1,
       "points": 2,
       "test": "2026 年 48 个唯一主键",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "48 unique 2026 keys",
+      "status_en": "Unassessed"
     },
     {
       "id": 2,
       "points": 2,
       "test": "2025 年 47 个唯一基期键",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "47 unique 2025 baseline keys",
+      "status_en": "Unassessed"
     },
     {
       "id": 3,
       "points": 2,
       "test": "CSV 与 JSON 逐字段一致",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "CSV and JSON match field by field",
+      "status_en": "Unassessed"
     },
     {
       "id": 4,
       "points": 2,
       "test": "独立 Python 复算退出码 0",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Independent Python calculation exits 0",
+      "status_en": "Unassessed"
     },
     {
       "id": 5,
       "points": 2,
       "test": "TypeScript 构建退出码 0",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "TypeScript build exits 0",
+      "status_en": "Unassessed"
     },
     {
       "id": 6,
       "points": 2,
       "test": "四视口 file 打开零 HTTP 请求",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "No HTTP requests on local launch at all four sizes",
+      "status_en": "Unassessed"
     },
     {
       "id": 7,
       "points": 2,
       "test": "四视口控制台零错误",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "No console errors at all four sizes",
+      "status_en": "Unassessed"
     },
     {
       "id": 8,
       "points": 2,
       "test": "80 组条件六卡实际值逐一与真值相同",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Actuals match the oracle for all six cards across 80 filter sets",
+      "status_en": "Unassessed"
     },
     {
       "id": 9,
       "points": 2,
       "test": "80 组条件六卡同比逐一与真值相同",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Year-over-year changes match for all 480 cases",
+      "status_en": "Unassessed"
     },
     {
       "id": 10,
       "points": 2,
       "test": "80 组条件六卡环比逐一与真值相同",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Quarter-over-quarter changes match for all 480 cases",
+      "status_en": "Unassessed"
     },
     {
       "id": 11,
       "points": 2,
       "test": "80 组条件六卡达成率逐一与真值相同",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Attainment matches for all 480 cases",
+      "status_en": "Unassessed"
     },
     {
       "id": 12,
       "points": 2,
       "test": "Q4 ARR 仅当季 5760.7 万元",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Q4 ARR uses the closing snapshot only and equals 5760.7 in CNY 10,000 units",
+      "status_en": "Unassessed"
     },
     {
       "id": 13,
       "points": 2,
       "test": "Q4 NRR 加权 97.8%",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Weighted Q4 NRR is 97.8%",
+      "status_en": "Unassessed"
     },
     {
       "id": 14,
       "points": 2,
       "test": "Q4 CAC 两项增加均标不利",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Both Q4 payback increases are unfavorable",
+      "status_en": "Unassessed"
     },
     {
       "id": 15,
       "points": 2,
       "test": "Q1 西部标准版同比缺失",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "West Standard has no Q1 year-over-year comparison",
+      "status_en": "Unassessed"
     },
     {
       "id": 16,
       "points": 2,
       "test": "Q4 华北标准版 SLA 缺失且无单位占位",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "North Standard Q4 SLA shows no value or dangling unit",
+      "status_en": "Unassessed"
     },
     {
       "id": 17,
       "points": 2,
       "test": "Q2 全量 CAC 缺失且无单位占位",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Overall Q2 payback shows no value or dangling unit",
+      "status_en": "Unassessed"
     },
     {
       "id": 18,
       "points": 2,
       "test": "Q1 西部轻享版清空旧图和列表",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "West Lite Q1 clears the previous charts and list",
+      "status_en": "Unassessed"
     },
     {
       "id": 19,
       "points": 2,
       "test": "重置恢复 Q4 全量 NRR 及 12 行",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Reset restores Q4 overall NRR with 12 rows",
+      "status_en": "Unassessed"
     },
     {
       "id": 20,
       "points": 2,
       "test": "六卡均可切换趋势",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Every card selects its trend",
+      "status_en": "Unassessed"
     },
     {
       "id": 21,
       "points": 2,
       "test": "默认目标虚线 105%",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Default dashed target is 105%",
+      "status_en": "Unassessed"
     },
     {
       "id": 22,
       "points": 2,
       "test": "CAC 四季各有至少 44×44 CSS 像素触点",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Every quarterly CAC hit area measures at least 44 × 44 CSS pixels",
+      "status_en": "Unassessed"
     },
     {
       "id": 23,
       "points": 2,
       "test": "逐季触摸显示相应季度",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Tapping each point shows its quarter",
+      "status_en": "Unassessed"
     },
     {
       "id": 24,
       "points": 2,
       "test": "逐季聚焦按 Enter 显示相应季度",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Focusing each point and pressing Enter shows its quarter",
+      "status_en": "Unassessed"
     },
     {
       "id": 25,
       "points": 2,
       "test": "CAC Q2 明示新客月毛利缺报",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Q2 payback identifies missing monthly gross profit from new customers",
+      "status_en": "Unassessed"
     },
     {
       "id": 26,
       "points": 2,
       "test": "CAC Q2 两侧不连线",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "The line breaks at Q2 payback",
+      "status_en": "Unassessed"
     },
     {
       "id": 27,
       "points": 2,
       "test": "缩放保留所查季度",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Resizing preserves the inspected quarter",
+      "status_en": "Unassessed"
     },
     {
       "id": 28,
       "points": 2,
       "test": "四根 ARR 柱各三层且标万元",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Four ARR bars each have three layers and label the CNY 10,000 scale",
+      "status_en": "Unassessed"
     },
     {
       "id": 29,
       "points": 2,
       "test": "单产品提示仅显示已选产品",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "A single-plan tooltip shows only the selected plan",
+      "status_en": "Unassessed"
     },
     {
       "id": 30,
       "points": 2,
       "test": "四季零 MRR 无非法柱高",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Zero MRR across all quarters produces valid heights",
+      "status_en": "Unassessed"
     },
     {
       "id": 31,
       "points": 2,
       "test": "默认仅华南旗舰版 NRR 预警",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Only South Enterprise triggers the default NRR alert",
+      "status_en": "Unassessed"
     },
     {
       "id": 32,
       "points": 2,
       "test": "阈值 90、95、100 对应 0、2、5 张预警卡",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Thresholds of 90, 95 and 100 flag 0, 2 and 5 cards respectively",
+      "status_en": "Unassessed"
     },
     {
       "id": 33,
       "points": 2,
       "test": "达成恰等阈值不报",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Equality with the threshold does not trigger an alert",
+      "status_en": "Unassessed"
     },
     {
       "id": 34,
       "points": 2,
       "test": "超额条形共用尺度并标 100% 线",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Bars share a scale above target and show a 100% marker",
+      "status_en": "Unassessed"
     },
     {
       "id": 35,
       "points": 2,
       "test": "零达成排在正达成之前且缺失末置",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Zero attainment precedes positive values and missing values come last",
+      "status_en": "Unassessed"
     },
     {
       "id": 36,
       "points": 2,
       "test": "局部空字段仅使依赖指标不可算",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Partial input gaps affect only dependent metrics",
+      "status_en": "Unassessed"
     },
     {
       "id": 37,
       "points": 2,
       "test": "默认首屏剔除后 107.7% 且注明非因果",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "The opening summary shows 107.7% after exclusion and disclaims causality",
+      "status_en": "Unassessed"
     },
     {
       "id": 38,
       "points": 2,
       "test": "首屏明细直达华南旗舰版",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "The summary opens South Enterprise directly",
+      "status_en": "Unassessed"
     },
     {
       "id": 39,
       "points": 2,
       "test": "抽屉 11 个原始量逐字段一致",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "All 11 drawer measures match the record",
+      "status_en": "Unassessed"
     },
     {
       "id": 40,
       "points": 2,
       "test": "Esc 可关闭抽屉",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Escape closes the drawer",
+      "status_en": "Unassessed"
     },
     {
       "id": 41,
       "points": 2,
       "test": "未报送抽屉明确提示",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "The drawer identifies unreported records",
+      "status_en": "Unassessed"
     },
     {
       "id": 42,
       "points": 2,
       "test": "当前切片 CSV 原值一致",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "CSV preserves the selected source values",
+      "status_en": "Unassessed"
     },
     {
       "id": 43,
       "points": 2,
       "test": "未报送行导出 11 个空字段",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "An unreported row exports 11 blank measures",
+      "status_en": "Unassessed"
     },
     {
       "id": 44,
       "points": 2,
       "test": "CSV 乱序键和引号逗号可还原",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "CSV handles reordered keys, quotes and commas",
+      "status_en": "Unassessed"
     },
     {
       "id": 45,
       "points": 2,
       "test": "两桌面三列平板手机两列且同排宽差至多 1px",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Three desktop columns and two tablet and phone columns with at most 1 px width difference per row",
+      "status_en": "Unassessed"
     },
     {
       "id": 46,
       "points": 2,
       "test": "四视口无横滚及刻度图例遮挡",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "No horizontal scrolling or obscured ticks or legends at the four test sizes",
+      "status_en": "Unassessed"
     },
     {
       "id": 47,
       "points": 2,
       "test": "默认可见文字至少 12 CSS 像素",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Visible default text is at least 12 CSS pixels",
+      "status_en": "Unassessed"
     },
     {
       "id": 48,
       "points": 2,
       "test": "七组文字对比度至少 4.5:1",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Seven text color pairs achieve at least 4.5:1 contrast",
+      "status_en": "Unassessed"
     },
     {
       "id": 49,
       "points": 2,
       "test": "轻享版柱色对白底至少 3:1",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "Lite bars achieve at least 3:1 against white",
+      "status_en": "Unassessed"
     },
     {
       "id": 50,
       "points": 2,
       "test": "文件 SHA 校验通过",
-      "status": "未评"
+      "status": "未评",
+      "test_en": "The SHA manifest verifies",
+      "status_en": "Unassessed"
     }
-  ]
+  ],
+  "status_en": "Unassessed"
 }

@@ -96,3 +96,45 @@ dialog p.row{border-bottom:1px solid #eee;padding:8px 0}
  .analysis{margin-top:12px}
  #plot{margin-top:10px}
 }
+nav{display:flex;gap:3px;background:#344064;border-radius:10px;padding:3px;width:fit-content}
+nav button{background:transparent;color:white;font-size:13px;border:0;padding:8px 11px}
+nav button[aria-pressed=true]{background:#aff5e6;color:#12203e;font-weight:bold}
+dialog nav{float:left}
+html:lang(en) body{font-family:Arial,sans-serif}
+html:lang(en) .pair,html:lang(en) .head,html:lang(en) #cards .row,html:lang(en) #trend .row{flex-wrap:wrap}
+html:lang(en) .num{font-size:30px}
+html:lang(en) #drivers strong{width:98px}
+html:lang(en) .bars button{min-width:0}
+html:lang(en) .summary span{white-space:normal}
+html:lang(en) #inspect{display:flex}
+html:lang(en) #inspect span{white-space:normal}
+html:lang(en) #inspect span:last-child{white-space:nowrap}
+#inspect{overflow-wrap:anywhere}
+#plot svg{display:block;width:100%}
+@media(max-width:1100px){html:lang(en) #filters{order:3;flex-basis:100%}}
+@media(max-width:820px){#filters{flex-wrap:wrap}header span{display:none}}
+@media(max-width:620px){
+ header div.wrap{height:auto;min-height:60px;flex-wrap:wrap;padding:9px 0;gap:5px}
+ header small{order:3;flex-basis:100%}
+ header nav{margin-left:auto}
+ header b{font-size:16px}
+ html:lang(en) #cards button{padding:10px}
+ html:lang(en) #cards .pair{display:block}
+ html:lang(en) .num{font-size:23px}
+ html:lang(en) .tag{min-height:36px}
+ html:lang(en) .summary{display:flex}
+ html:lang(en) .summary span:first-child{width:100%}
+ html:lang(en) #drivers button{font-size:12px}
+ html:lang(en) .unit{font-size:12px;margin-left:1px}
+ html:lang(en) #drivers strong{width:76px}
+ html:lang(en) #inspect span{max-width:100%}
+ dialog{padding:14px}
+}
+@media(max-width:370px){nav button{padding:8px 6px}}
+
+html:lang(en) .pair{justify-content:flex-start;column-gap:9px}
+html:lang(en) #cards button{display:flex;flex-direction:column;justify-content:space-between}
+html:lang(en) #cards .row,html:lang(en) #cards .pair{width:100%}
+html:lang(en) .pair span{display:inline-block}
+@media(max-width:700px){html:lang(en) #cards .pair span{display:block}}
+@media(max-width:620px){html:lang(en) #inspect span{white-space:normal}}

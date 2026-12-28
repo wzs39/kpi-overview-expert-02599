@@ -22,3 +22,9 @@ for a,b in [('192342','ffffff'),('606b83','f3f5fa'),('b43c28','ffede9'),('007260
 contrast=1.05/(lum('b46513')+.05)
 assert contrast>=3
 print('light tier contrast',round(contrast,2))
+
+rubric=json.loads((root/'04_rubric/rubric.json').read_bytes())
+md=(root/'04_rubric/rubric.md').read_text(encoding='utf8')
+assert len(rubric['items'])==50 and sum(item['points'] for item in rubric['items'])==rubric['total']==100
+assert all(item['test'] in md and item['test_en'] in md for item in rubric['items'])
+print('50 bilingual rubric pairs and 100 points verified')
