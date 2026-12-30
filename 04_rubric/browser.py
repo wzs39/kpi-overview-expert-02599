@@ -71,7 +71,7 @@ with sync_playwright() as pw:
         page.keyboard.press('Escape')
         page.click('#reset')
         print(w,'touch keyboard Q1-Q4, missing reason, focus, drawer, font >=12 OK')
-        assert page.locator('#drivers .bad').inner_text()=='1 项预警'
+        assert page.locator('#drivers .bad').inner_text()=='预警切片 1 / 12'
         assert '华南 · 旗舰版' in page.locator('[data-detail]').first.inner_text()
         assert '52.0%' in page.locator('[data-detail]').first.inner_text()
         assert page.locator('[data-metric="2"] .pair .bad').count()==2

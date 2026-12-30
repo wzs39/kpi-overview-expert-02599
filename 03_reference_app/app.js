@@ -37,12 +37,36 @@ function fmt(x) {
     const k = Math.floor(Math.abs(x) * 10 + .500000001);
     return (x < 0 && k ? '-' : '') + (k / 10).toFixed(1);
 }
+function note(rate, limit, scope) {
+    if (!(rate < limit && fmt(rate) === fmt(limit)))
+        return '';
+    const text = `${scope} · 原值 ${rate.toFixed(3)}% ＜ ${limit}%`;
+    return `<small class="precision" role="note" aria-label="${text}">${text}</small>`;
+}
+function comparison(x, y, target, u) {
+    if (!isFinite(x) || !isFinite(y))
+        return '<span>其余样本不足</span>';
+    const lo = Math.min(x, y, target), hi = Math.max(x, y, target);
+    const pos = (v) => hi === lo ? 50 : 6 + 88 * (v - lo) / (hi - lo);
+    return `<div class="compare"><div class="row"><span>● 实值 ${fmt(x)}${u}</span><b>◆ 剔除后 ${fmt(y)}${u}</b></div>
+ <div class="axis" aria-hidden="true"><i style="left:${pos(target)}%"></i><i style="left:${pos(x)}%"></i><i style="left:${pos(y)}%"></i></div>
+ <div class="row"><small>敏感性测算，非因果归因</small><small class="goal">▏目标 ${target}${u}</small></div></div>`;
+}
+function formula(r) {
+    const terms = [['mrr'], ['closing', 'opening'], ['spend', 'newGP'], ['revenue', 'cost'], ['kept', 'active'], ['met', 'tickets']][selected];
+    if (terms.some(k => r[k] == null))
+        return reason([r]);
+    const [a, b] = terms.map(k => r[k]);
+    const n = selected === 0 ? a * 12 : selected === 3 ? a - b : a;
+    const d = selected === 0 ? 10000 : selected === 3 ? a : b;
+    return `分子 ${n} ÷ 分母 ${d}${units[selected] === '%' ? ' × 100%' : ''}`;
+}
 function change(x, i, label) {
     const v = fmt(x);
     const cls = v === '—' || x === 0 ? 'flat' : (i === 2 ? x < 0 : x > 0) ? 'good' : 'bad';
     const tiny = x !== 0 && v === '0.0';
     const precision = tiny ? '原始变化 ' + x.toPrecision(10) + (units[i] === '%' ? 'pp' : units[i]) : '';
-    return `<span>${label} <b title="${precision}" aria-label="${precision}" class="${cls}">${tiny ? (x > 0 ? "↑" : "↓") : ""}${x > 0 && v !== '0.0' ? '+' : ''}${v}${v === '—' ? '' : units[i] === '%' ? 'pp' : units[i]}</b></span>`;
+    return `<span>${label} <b title="${precision}" aria-label="${precision || (i === 0 && isFinite(x) ? label + ' ' + v + units[i] : '')}" class="${cls}">${tiny ? (x > 0 ? "↑" : "↓") : ""}${x > 0 && v !== '0.0' ? '+' : ''}${v}${v === '—' || i === 0 ? '' : units[i] === '%' ? 'pp' : units[i]}</b></span>`;
 }
 const zeroReason = '回收期为零，反向达成率不可计算';
 function reason(data) {
@@ -102,16 +126,20 @@ function renderContent(keep = false) {
     if (!$('drawer').hasAttribute('open'))
         $('drawer').replaceChildren();
     const t = quarters.indexOf(value(0)), rows = subset(t), limit = +value(3);
+    const hasReports = rows.some(reported);
+    $('drivers').hidden = !hasReports;
+    $('trend').classList.toggle('empty', !hasReports);
     const history = [t - 3, t - 2, t - 1, t].map(k => stats(subset(k)));
     periods = quarters.slice(t - 3, t + 1);
     const prior = stats(subset(t - 4)), now = history[3], m = now[selected];
     $('focus').innerHTML = '<div class="summary">' + value(0) + ' · ' + codes[selected] + '　' + (selected === 2 && m.x === 0 ? '0.0个月 · ' + zeroReason : reason(rows)) + '</div>';
     $('cards').innerHTML = now.map(({ x, rate }, i) => `<button aria-pressed="${selected === i}" data-metric="${i}">
  <div class="row"><span class="tag">${names[i]} · ${codes[i]}</span><span class="${!isFinite(rate) ? 'flat' : rate < limit ? 'bad' : rate >= 100 ? 'good' : 'flat'}">${!isFinite(rate) ? i === 2 && x === 0 ? '反向分母为零' : '缺数' : rate < limit ? '⚠ 预警' : rate >= 100 ? '达标' : '观察'}</span></div>
- <div class="row"><div class="num">${fmt(x)}<span class="unit">${isFinite(x) ? units[i] : ""}</span></div>${line(history.map(h => h[i].x), now[i].goal, true)}</div>
- <div class="pair"><span>达成 <b>${fmt(rate)}${isFinite(rate) ? '%' : ''}</b></span>${change(x - prior[i].x, i, '同比')}${change(x - history[2][i].x, i, '环比')}</div></button>`).join('');
-    if (!rows.some(reported)) {
-        $('trend').innerHTML = '<h2>暂无可用数据</h2><p>该切片未报送，请调整条件或重置。</p>';
+ <div class="row"><div class="num">${fmt(x)}<span class="unit">${isFinite(x) ? units[i] : ""}</span></div>${hasReports ? line(history.map(h => h[i].x), now[i].goal, true) : ''}</div>
+ <div class="pair"><span>达成 <b>${fmt(rate)}${isFinite(rate) ? '%' : ''}</b></span>${change(x - prior[i].x, i, '同比')}${change(x - history[2][i].x, i, '环比')}</div>${note(rate, limit, '汇总达成')}</button>`).join('');
+    if (!hasReports) {
+        $('trend').innerHTML = '<h2>暂无可用数据</h2><p>该切片未报送，请调整条件或重置。</p><button id="clear">↺ 重置</button>';
+        $('clear').onclick = () => { $('reset').click(); $('reset').focus(); };
         $('drivers').innerHTML = '';
         return;
     }
@@ -120,10 +148,11 @@ function renderContent(keep = false) {
     const visible = breakdown.map(a => a.reduce((n, v) => n + (isFinite(v) ? v : 0), 0));
     const peak = Math.max(...visible) || 1;
     const partial = totals.map((v, i) => !isFinite(v) && breakdown[i].some(Number.isFinite));
-    $('trend').innerHTML = `<div class="row"><h2>${names[selected]}趋势</h2><small>● 实际（${units[selected]}）　┄ 本期目标 ${m.goal}${units[selected]}</small></div>
+    $('trend').innerHTML = `<div class="row"><h2>${names[selected]}趋势</h2><small><svg class="key" aria-hidden="true"><path d="M0 6H24" stroke="#564fd4" stroke-width="3"/></svg> 实际（${units[selected]}）　<svg class="key" aria-hidden="true"><path d="M0 6H24" stroke="#bd6924" stroke-width="2" stroke-dasharray="6 4"/></svg> 本期目标 ${m.goal}${units[selected]}</small></div>
+  ${selected === 2 && history.some(h => !isFinite(h[2].x)) ? '<small class="gap">缺数处断线，孤点仅代表当季。 ' + history.map((h, i) => isFinite(h[2].x) ? '' : periods[i] + ' · ' + reason(subset(t - 3 + i))).filter(Boolean).join(' / ') + '</small>' : ''}
  <div id="plot"></div><div id="inspect" aria-live="polite"></div>
  <div class="row stacktitle"><h3>期末 ARR 构成（万元）</h3><small>${colors.map((c, i) => `<em style="background:${c}"></em>${tiers[i + 1]}`).join('')}</small></div>
- <div class="bars">${breakdown.map((a, i) => `<button data-bar="${i}" aria-label="${periods[i]} ARR 构成（万元）">${partial[i] ? "— 部分缺报" : fmt(totals[i])}<div class="bar">${a.map((v, j) => `<div style="background:${colors[j]};height:${(v || 0) / peak * 100}%"></div>`).join('')}</div>${periods[i]}</button>`).join('')}</div>`;
+ <div class="bars">${breakdown.map((a, i) => `<button data-bar="${i}" aria-label="${periods[i]} ARR 构成（万元）">${partial[i] ? "— 部分缺报" : fmt(totals[i])}<div class="bar">${a.map((v, j) => `<div class="${v ? 'filled' : ''}" style="background:${colors[j]};height:${(v || 0) / peak * 100}%"></div>`).join('')}</div>${periods[i]}</button>`).join('')}</div>`;
     function inspect(i, bar = false) {
         checkpoint = i;
         stack = bar;
@@ -156,24 +185,29 @@ function renderContent(keep = false) {
     drawPlot();
     const ranked = rows.map(r => ({ r, ...stats([r])[selected] })).sort((a, b) => (isFinite(a.rate) ? a.rate : Infinity) - (isFinite(b.rate) ? b.rate : Infinity) || areas.indexOf(a.r.area) - areas.indexOf(b.r.area) || tiers.indexOf(a.r.tier) - tiers.indexOf(b.r.tier));
     const worst = ranked.find(o => isFinite(o.rate));
+    const aggregate = note(m.rate, limit, '汇总达成');
+    const alerts = now.filter(o => o.rate < limit).length;
+    const scope = `<small class="counts">预警卡片 ${alerts} / ${now.length}</small>`;
     if (worst) {
         const rest = stats(rows.filter(r => r !== worst.r))[selected];
-        $('focus').innerHTML = `<button class="summary"><span>${value(0)} · ${codes[selected]}　${isFinite(m.x) ? fmt(m.x) + units[selected] : reason(rows)}</span>
-  <span>最低达成　<b>${worst.r.area} · ${worst.r.tier}</b>　${fmt(worst.rate)}%</span>
-  <span>${isFinite(rest.x) ? '当前范围剔除该项后 ' + codes[selected] + ' <b>' + fmt(rest.x) + units[selected] + '</b>（非因果）' : '其余样本不足'}</span><b>查看明细 ›</b></button>`;
+        $('focus').innerHTML = `<button class="summary"><div><strong>${value(0)} · ${codes[selected]}　${isFinite(m.x) ? fmt(m.x) + units[selected] : reason(rows)}</strong>${scope}${aggregate}</div>
+   ${comparison(m.x, rest.x, m.goal, units[selected])}
+   <div>最低达成 · ${fmt(worst.rate)}%<br><b>${worst.r.area} · ${worst.r.tier}</b>${rows.length > 1 ? note(worst.rate, limit, '切片达成') : ''}</div><b>查看明细 ›</b></button>`;
         $('focus').querySelector('button').onclick = () => $('drivers').querySelector('button').click();
     }
+    else
+        $('focus').firstElementChild.insertAdjacentHTML('beforeend', scope);
     const scale = Math.max(110, ...ranked.map(o => o.rate || 0)) * 1.04;
     const count = ranked.filter(o => o.rate < limit).length;
-    $('drivers').innerHTML = `<div class="row"><h2>${codes[selected]} 切片诊断</h2><span class="${count ? 'bad' : 'good'}">${count} 项预警</span></div>
- <div class="muted">达成率低于 ${limit}% 预警 · 竖线为 100% 目标 · 点行查明细</div>` +
-        ranked.map(({ r, rate }, i) => `<button class="row" data-detail="${i}"><span>${r.area} · ${r.tier}</span><div class="track" style="--target:${10000 / scale}%"><span style="width:${100 * (rate || 0) / scale}%;background:${rate < limit ? '#d95d40' : rate >= 100 ? '#188674' : '#939bb0'}"></span></div><strong class="${isFinite(rate) ? '' : 'missing'}" style="color:${rate < limit ? '#af351e' : 'inherit'}">${rate < limit ? '⚠ ' : ''}${isFinite(rate) ? fmt(rate) + '%' : reason([r])}</strong><div aria-hidden="true">›</div></button>`).join('');
+    $('drivers').innerHTML = `<div class="row"><h2>${codes[selected]} 切片诊断</h2><span class="${count ? 'bad' : 'good'}">预警切片 ${count} / ${ranked.length}</span></div>
+ <div class="muted">达成率低于 ${limit}% 预警 · 竖线为 100% 目标 · 点行查明细</div>${aggregate}` +
+        ranked.map(({ r, rate }, i) => `<button class="row" data-detail="${i}"><span>${r.area} · ${r.tier}</span><div class="track" style="--target:${10000 / scale}%"><span style="width:${100 * (rate || 0) / scale}%;background:${rate < limit ? '#d95d40' : rate >= 100 ? '#188674' : '#939bb0'}"></span></div><strong class="${isFinite(rate) ? '' : 'missing'}" style="color:${rate < limit ? '#af351e' : 'inherit'}">${rate < limit ? '⚠ ' : ''}${isFinite(rate) ? fmt(rate) + '%' : reason([r])}</strong>${note(rate, limit, '切片达成')}<div aria-hidden="true">›</div></button>`).join('');
     $('drivers').querySelectorAll('button').forEach((el, i) => el.onclick = () => {
         const { r, x, rate, goal } = ranked[i];
         const dialog = $('drawer');
         dialog.innerHTML = `<form method="dialog"><button>关闭 ×</button></form><p>${r.quarter} / ${r.area} / ${r.tier}</p>
   <h2>${names[selected]}　${isFinite(x) ? fmt(x) + units[selected] : reason([r])}</h2><p>${!reported(r) ? '本期未报送，无法核算' : `目标 ${goal}${units[selected]} · 达成 ${isFinite(rate) ? fmt(rate) + '%' : selected === 2 && x === 0 ? zeroReason : '不可计算'}`}　${rate < limit ? '⚠ 预警' : ''}</p>
-  <p>${['月经常性收入 × 12 ÷ 10000', '一年前同群本期 MRR ÷ 原 MRR', '获客费用 ÷ 新客月毛利', '（收入 − 成本）÷ 收入', '留存账户 ÷ 上季活跃', '按时工单 ÷ 应考核工单'][selected]}</p>
+  ${aggregate}${rows.length > 1 ? note(rate, limit, '切片达成') : ''}<section class="formula"><strong>${formula(r)}</strong><div>${['月经常性收入 × 12 ÷ 10000', '一年前同群本期 MRR ÷ 原 MRR', '获客费用 ÷ 新客月毛利', '（收入 − 成本）÷ 收入', '留存账户 ÷ 上季活跃', '按时工单 ÷ 应考核工单'][selected]}</div></section>
   ${['月经常性收入', '一年前存量 MRR', '同群本期 MRR', '获客费用', '新客月毛利', '收入', '成本', '上季活跃', '留存账户', '应考核工单', '按时工单'].map((k, j) => `<p class="row">${k}<b>${r[fields[j + 3]] ?? '—'}</b></p>`).join('')}<small>金额单位为元，数量为户或单</small>`;
         if (!dialog.open)
             fromSummary = $('focus').contains(document.activeElement);
@@ -235,4 +269,12 @@ function refresh() {
     render(true);
 }
 refresh();
-new ResizeObserver(() => drawPlot()).observe($('trend'));
+// Height changes from the inspector must not detach the focused SVG point.
+let lastWidth = 0;
+new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width;
+    if (width !== lastWidth) {
+        lastWidth = width;
+        drawPlot();
+    }
+}).observe($('trend'));

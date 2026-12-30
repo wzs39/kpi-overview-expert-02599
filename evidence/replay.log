@@ -25,6 +25,14 @@ ace4db 161f3d contrast 11.46
 light tier contrast 4.36
 50 bilingual rubric pairs and 100 points verified
 Exit Code 0
+$ python 04_rubric/decimal_check.py
+keys 95 unreported [('2026Q1', '西部', '轻享版')]
+round vs raw 2026Q1|华南|全部|1 4 99.96283909327387588257153475
+round vs raw 2026Q2|华东|全部|1 4 99.97594563713993625593842083
+round vs raw 2026Q3|华北|全部|1 5 99.99326190957482649417155178
+round vs raw 2026Q4|华东|旗舰版|1 5 99.96875976257419556388628554
+Decimal vs shipped truth 3840 mismatches 0
+Exit Code 0
 $ python 04_rubric/browser.py
 Windows 11 3.13.1 playwright 1.62.0
 Chromium 151.0.7922.34
@@ -72,6 +80,24 @@ zh-CN Q4 alert > chart > South Enterprise > 11 measures > CSV exact > reset OK
 zh-CN 1920 exact, tiny 16 14 widths OK
 Storage blocked fallback OK
 Exit Code 0
+$ python 04_rubric/polish.py --capture
+en 1440 height/value/attainment/YoY/QoQ spread px [0, 0, 0, 0, 0]
+en 768 height/value/attainment/YoY/QoQ spread px [0, 0, 0, 0, 0]
+en 1280 height/value/attainment/YoY/QoQ spread px [0, 0, 0, 0, 0]
+en 4 raw alerts x 4 scopes + aria, 9 boundaries, empty 0/0 reset 12, axis, keyboard, drawer, CAC OK
+en bars 83/0/0, zero 12/12, mixed max error px 0.035909
+zh-CN 1440 height/value/attainment/YoY/QoQ spread px [0, 0, 0, 0, 0]
+zh-CN 768 height/value/attainment/YoY/QoQ spread px [0, 0, 0, 0, 0]
+zh-CN 1280 height/value/attainment/YoY/QoQ spread px [0, 0, 0, 0, 0]
+zh-CN 4 raw alerts x 4 scopes + aria, 9 boundaries, empty 0/0 reset 12, axis, keyboard, drawer, CAC OK
+zh-CN bars 83/0/0, zero 12/12, mixed max error px 0.035909
+Exit Code 0
 $ python 04_rubric/check.py --scan
 PII and secret scan 8 patterns, text, available manifest and PNG chunk allowlist, hits []
 Exit Code 0
+Byte-identical 02_inputs/facts.csv
+Byte-identical 02_inputs/facts.json
+Byte-identical 03_reference_app/data.js
+Byte-identical 03_reference_app/app.js
+Byte-identical 03_reference_app/locale.js
+Byte-identical 04_rubric/ground_truth.json

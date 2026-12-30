@@ -1,6 +1,10 @@
 "use strict";
 // Source phrases are the Chinese originals. Longest phrases take precedence.
 const english = {
+    '汇总达成': 'Overall attainment', '切片达成': 'Segment attainment', '原值': 'Raw', '分子': 'Numerator', '分母': 'Denominator',
+    '实值': 'Actual', '剔除后': 'Excluding weakest', '敏感性测算，非因果归因': 'Sensitivity only · no causal inference',
+    '缺数处断线，孤点仅代表当季。': 'Gaps indicate missing data. Isolated dots represent one quarter only.',
+    '预警卡片': 'Cards in alert', '预警切片': 'Segments in alert',
     '折线云': 'Foldline', '经营分析中心': 'Business analytics', '经营总览': 'KPI overview', '合成数据': 'Synthetic data', '数据截至': 'Through ',
     '重置': 'Reset', '全部区域': 'All regions', '全部产品线': 'All plans', '季度': 'Quarter', '区域': 'Region', '产品线': 'Plan', '预警阈值': 'Alert threshold', '导出 CSV': 'Export CSV',
     '华南': 'South', '华北': 'North', '华东': 'East', '西部': 'West', '旗舰版': 'Enterprise', '标准版': 'Standard', '轻享版': 'Lite', '全部': 'All',

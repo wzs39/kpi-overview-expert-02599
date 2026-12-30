@@ -142,9 +142,9 @@
     {
       "id": 18,
       "points": 2,
-      "test": "Q1 西部轻享版清空旧图和列表",
+      "test": "西部轻享版 Q1 保留六卡、无可见图和诊断行、跨列提示含重置",
       "status": "未评",
-      "test_en": "West Lite Q1 clears the previous charts and list",
+      "test_en": "West Lite Q1 keeps six cards and a full-width reset prompt with no visible charts or diagnostic rows",
       "status_en": "Unassessed"
     },
     {
@@ -238,9 +238,9 @@
     {
       "id": 30,
       "points": 2,
-      "test": "四季零 MRR 无非法柱高",
+      "test": "全零 12 层均为 0px，Q4 华南旗舰为 83/0/0px，混合柱总高误差至多 1px",
       "status": "未评",
-      "test_en": "Zero MRR across all quarters produces valid heights",
+      "test_en": "All 12 zero layers measure 0 px, South Enterprise Q4 measures 83/0/0 px and mixed totals are within 1 px",
       "status_en": "Unassessed"
     },
     {
@@ -262,9 +262,9 @@
     {
       "id": 33,
       "points": 2,
-      "test": "达成恰等阈值不报",
+      "test": "相等不报警，四例舍入 100.0% 的不足值在卡、摘要、排行、抽屉有三位原值及可访问说明",
       "status": "未评",
-      "test_en": "Equality with the threshold does not trigger an alert",
+      "test_en": "Equality never alerts. All four shortfalls rounded to 100.0% show three decimals and accessible labels on card, summary, ranking and drawer",
       "status_en": "Unassessed"
     },
     {
@@ -294,9 +294,9 @@
     {
       "id": 37,
       "points": 2,
-      "test": "默认首屏剔除后 107.7% 且注明非因果",
+      "test": "默认同轴显示实值 97.8%、目标 105%、剔除后 107.7%，注明非因果，筛选重算且单条无对照",
       "status": "未评",
-      "test_en": "The opening summary shows 107.7% after exclusion and disclaims causality",
+      "test_en": "The shared axis shows 97.8%, target 105% and 107.7% after exclusion with a non-causal explanation. Filters recompute it and singletons omit comparison",
       "status_en": "Unassessed"
     },
     {
@@ -358,9 +358,9 @@
     {
       "id": 45,
       "points": 2,
-      "test": "两桌面三列平板手机两列且同排宽差至多 1px",
+      "test": "桌面三列、平板手机双列，同排宽差至多 1px，1280 英文卡等高且主数及同比环比基线差至多 2px",
       "status": "未评",
-      "test_en": "Three desktop columns and two tablet and phone columns with at most 1 px width difference per row",
+      "test_en": "Three desktop columns, two tablet and phone columns, width spread at most 1 px. At 1280 English cards have equal heights and value and change baselines within 2 px",
       "status_en": "Unassessed"
     },
     {

@@ -19,9 +19,25 @@ The combination of subscription cohort retention, reverse payback and segment ex
 |---|---|---|
 |文件|专用目录内新写 brief、SVG、app.ts、truth.py、browser.py，摘要见 SHA256SUMS|编译产物、JSON 与 CSV 同源属于有意重复|
 |数据表|季度×区域×产品，95 个唯一键，存量续费、活跃户及工单分母，含缺报与零工单|不导入其他订单表格|
-|题面|从经营会问题到两个迭代追问，要求反向回收期、同群与剔除分析|未取得外部题面对照文件|
+|题面|从经营会问题到两个迭代追问，要求反向回收期、同群与剔除分析|下方仅核对获准的本地样本|
 
-本次未取得其他订单题库及平台索引，未核验外部文件、数据、题面或语义相似度，不给出去重百分比。
+## Local comparison / 本地跨单核对
+
+Compared v2 as identified by the accompanying SHA256SUMS against the 22 tracked files of order #23867 at Git commit `a1c835665655ee045952fd5e69b4fdbf202c5c7c`. Only this local sample was available. The ratios below use exact set intersections over unions. No external question bank, platform search or semantic comparison was used.
+
+本单 #11610 v2 由随附清单固定，基线 `43bdf371d3268245c5ceb9bee6b02cd774a4b0a5`。对照 #23867 只读上述提交的 Git 对象，不读取其工作区改动。运行 `python 04_rubric/compare.py <local-road-repository>`，无须联网。未接外部题库，不推断其他订单或语义相似性。任一集合为空时脚本报错，结果记为未验证。
+
+|对象|本单去重数|对照去重数|交集 / 并集|
+|---|---:|---:|---:|
+|完整文件 SHA-256|60|22|0 / 82|
+|字段名|14|5|0 / 19|
+|完整数据行|95|6|0 / 101|
+|归一题面非空行|20|21|0 / 41|
+|归一题面全文|1|1|0 / 2|
+
+- 整文件逐字节哈希，含清单、证据、隐藏配置和道路 ZIP，排除 `.git`。ZIP 作为单文件，内部不再展开计数。
+- 道路没有同类经营 CSV。取 `gt_procedural_road_14854/TASK_DECOMPOSITION.md` 第四题实测表，与 `02_inputs/facts.csv` 对照。表头取斜杠前英文，NFKC、大小写折叠、仅留字母数字。数据去表头和 Markdown 分隔行，单元格 NFKC、大小写折叠、去首尾空白，按原列序组成元组，再去重忽略行序。两表列数不同，整行无交集是结构使然。同类业务表重合度未验证。
+- 题面取完整 `01_prompt/brief.md` 与上述练习文档。逐行 NFKC、大小写折叠、仅留字母数字，剔除空行去重。全文按同一规则处理后另算。
 
 ## 场景复核路径
 
